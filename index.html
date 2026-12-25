@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guam Quest: Hagåtña</title>
-<meta name="description" content="Walk around Hagåtña, Guam. A reading and grammar game for 6th grade.">
+<title>Guam Quest</title>
+<meta name="description" content="Walk around the villages of Guam. A reading and grammar game for 6th grade.">
 <meta name="theme-color" content="#f3e6c8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,8 +12,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-180.png">
-  <script type="module" crossorigin src="./assets/index-D9MbqOMb.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-w0K488u6.css">
+  <script type="module" crossorigin src="./assets/index-dkoRnPFX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Caa5LQSC.css">
 </head>
 <body>
 <div id="loading" class="screen"><div class="card small"><p>Unfolding the village...</p></div></div>
@@ -21,12 +21,13 @@
 <div id="title" class="screen hidden" role="dialog" aria-labelledby="title-h">
   <div class="card title-card">
     <h1 id="title-h">Guam Quest</h1>
-    <p class="sub">Explore Hagåtña</p>
+    <p class="sub">Explore <span class="v-name"></span></p>
     <div id="story" class="story hidden"></div>
     <div class="row" id="title-buttons">
       <button id="btn-new" class="btn primary">New game</button>
       <button id="btn-continue" class="btn" hidden>Continue</button>
     </div>
+    <nav id="villages" aria-labelledby="villages-h"><p id="villages-h">Choose a village</p><div class="row" id="village-list"></div></nav>
     <div class="row hidden" id="over-buttons"><button id="btn-keep" class="btn primary">Continue my saved game</button><button id="btn-over" class="btn">Erase it and start over</button></div>
     <div class="row hidden" id="story-buttons"><button id="btn-begin" class="btn primary">Begin</button></div>
     <p class="how kb">Walk: WASD, arrow keys, or click the ground.<br>Talk or look: Space or E. Map: M. Pages: P.</p>
@@ -63,21 +64,22 @@
 
 <div id="ending" class="screen hidden" role="dialog" aria-labelledby="ending-text">
   <div class="card title-card">
-    <div class="stamp" aria-hidden="true"><b>HAGÅTÑA</b><span>Guam</span></div>
+    <div class="stamp" aria-hidden="true"><b class="v-name"></b><span>Guam</span></div>
     <div id="ending-text" class="story"></div>
-    <div class="row"><button id="btn-look" class="btn primary">Keep exploring</button></div>
+    <div class="row"><button id="btn-look" class="btn primary">Keep exploring</button><a id="btn-next" class="btn" hidden></a></div>
   </div>
 </div>
 
 <div id="map" class="screen hidden" role="dialog" aria-labelledby="map-h">
   <div class="card map-card">
-    <h2 id="map-h">Hagåtña: tap a place to go there</h2>
+    <h2 id="map-h"><span class="v-name"></span>: tap a place to go there</h2>
     <div class="map-body">
       <div id="map-box"><canvas id="map-canvas" width="840" height="958"></canvas><svg id="map-lines" aria-hidden="true"></svg><div id="map-spots"></div></div>
       <div class="map-side">
         <ol id="map-list" aria-label="Places"></ol>
         <h3 id="map-more-h">More to see</h3>
         <div id="map-more" role="group" aria-labelledby="map-more-h"></div>
+        <div id="map-roads" role="group" aria-label="Roads to other villages"></div>
         <p id="map-seen"></p>
         <button id="btn-map-close" class="btn">Close map</button>
       </div>
