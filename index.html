@@ -12,8 +12,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-180.png">
-  <script type="module" crossorigin src="./assets/index-Cok3S3mL.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B-w4-lx2.css">
+  <script type="module" crossorigin src="./assets/index-6zJCDyxd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Ca3GhT-B.css">
 </head>
 <body>
 <div id="loading" class="screen"><div class="card small"><p>Unfolding the village...</p></div></div>
@@ -26,6 +26,7 @@
     <div class="row" id="title-buttons">
       <button id="btn-new" class="btn primary">New game</button>
       <button id="btn-continue" class="btn" hidden>Continue</button>
+      <button id="btn-load" class="btn">Load a saved game</button>
     </div>
     <nav id="villages" aria-labelledby="villages-h"><p id="villages-h">Choose a village</p><div class="row" id="village-list"></div></nav>
     <div class="row hidden" id="over-buttons"><button id="btn-keep" class="btn primary">Continue my saved game</button><button id="btn-over" class="btn">Erase it and start over</button></div>
@@ -102,18 +103,7 @@
     <div class="row"><button id="btn-nb-close" class="btn">Close<span class="kb"> (P)</span></button></div>
   </div>
 </div>
-<div id="save" class="screen hidden" role="dialog" aria-labelledby="save-h">
-  <div class="card save-card">
-    <h2 id="save-h">Save your game</h2>
-    <p id="save-here"></p>
-    <p>To go on at home or on a phone, send yourself the save link. It holds your whole game.</p>
-    <div class="row" id="save-ways"></div>
-    <label class="save-link">Your save link <input id="save-link" readonly></label>
-    <p id="save-note" role="status"></p>
-    <p class="save-small">You type the address in your own mail. The game never asks for your name or your email.</p>
-    <div class="row"><button id="btn-save-close" class="btn">Close</button></div>
-  </div>
-</div>
+<div id="save" class="screen hidden" role="dialog" aria-label="Save and load"><div class="card save-card"></div></div>
 <div id="open-save" class="screen hidden" role="dialog" aria-labelledby="open-save-h">
   <div class="card save-card">
     <h2 id="open-save-h">A saved game</h2>
