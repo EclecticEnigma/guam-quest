@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guam Quest</title>
+<script>
+// the game itself did not load (src/main.js can say this only when it runs): the same card as for any other missing file
+addEventListener('error', function (e) {
+  if (!e.target || e.target.tagName !== 'SCRIPT') return;
+  var say = function () { document.getElementById('loading').firstElementChild.innerHTML = '<p>The game did not open. Check the internet and reload the page. If it happens again, tell your teacher.</p><div class="row"><button class="btn primary" onclick="location.reload()">Reload</button></div>'; };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', say); else say();
+}, true);
+</script>
 <meta name="description" content="Walk around the villages of Guam. A reading and grammar game for 6th grade.">
 <meta name="theme-color" content="#f3e6c8">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,8 +20,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-180.png">
-  <script type="module" crossorigin src="./assets/index-6zJCDyxd.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Ca3GhT-B.css">
+  <script type="module" crossorigin src="./assets/index-tlkHg8Lx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DZf7fCzq.css">
 </head>
 <body>
 <div id="loading" class="screen"><div class="card small"><p>Unfolding the village...</p></div></div>
@@ -22,6 +30,7 @@
   <div class="card title-card">
     <h1 id="title-h">Guam Quest</h1>
     <p class="sub">Explore <span class="v-name"></span></p>
+    <p id="title-note" hidden></p>
     <div id="story" class="story hidden"></div>
     <div class="row" id="title-buttons">
       <button id="btn-new" class="btn primary">New game</button>
@@ -31,8 +40,8 @@
     <nav id="villages" aria-labelledby="villages-h"><p id="villages-h">Choose a village</p><div class="row" id="village-list"></div></nav>
     <div class="row hidden" id="over-buttons"><button id="btn-keep" class="btn primary">Continue my saved game</button><button id="btn-over" class="btn">Erase it and start over</button></div>
     <div class="row hidden" id="story-buttons"><button id="btn-begin" class="btn primary">Begin</button></div>
-    <p class="how kb">Walk: WASD, arrow keys, or click the ground. Run: hold Shift.<br>Talk or look: Space or E. Map: M. Pages: P. Bike: B, on the main road.<br>Look around: drag the page. Zoom: the wheel, + and -.</p>
-    <p class="how tap">Walk: the stick at the left, or tap the ground. Tap twice to run.<br>Look around: drag. Zoom: two fingers. Talk: the button at the bottom.</p>
+    <p class="how kb">Walk: WASD, arrow keys, or click the ground. Run: hold Shift.<br>Talk or look: Space or E. Map: M. Pages: P. Bike: B, on the main road.<br>Look around: drag the page. Zoom: the wheel, + and -.<span class="also"><br>By finger: drag to walk, two fingers to look around.</span></p>
+    <p class="how tap">Walk: put a finger anywhere and drag. Drag farther to run. Or tap a spot to go there.<br>Look around: drag two fingers. Zoom: pinch. Talk: the button at the bottom.</p>
     <p class="credit">Made with the papercraft kit and inspired by Papertrails, both by Shikhar (MIT License). Map data © OpenStreetMap contributors.</p>
   </div>
 </div>
@@ -42,14 +51,13 @@
   <div id="tools"><button id="btn-map" class="btn">Map<span class="kb"> (M)</span></button><button id="btn-pages" class="btn">Pages<span class="kb"> (P)</span></button><button id="btn-save" class="btn">Save</button><button id="btn-mute" class="btn">Sound: on</button></div>
   <div id="marker" aria-hidden="true"><div class="arrow"></div></div>
   <button id="talk" class="btn primary hidden"></button>
-  <button id="btn-back" class="btn" hidden>Back to me</button>
-  <div id="stick" aria-hidden="true"><i></i></div>
   <div id="moves">
     <div id="zoom"><button id="btn-in" class="btn" aria-label="Closer">+</button><button id="btn-out" class="btn" aria-label="Farther">&minus;</button></div>
     <button id="btn-bike" class="btn" hidden><b>Bike</b><span class="kb"> (B)</span></button>
-    <button id="btn-run" class="btn">Run</button>
+    <button id="btn-run" class="btn" aria-pressed="false">Run</button>
   </div>
   <div id="toast" class="hidden" role="status"></div>
+  <button id="btn-back" class="btn" hidden>Back to me</button>
 </div>
 
 <div id="dialog" class="hidden" role="dialog" aria-live="polite">
@@ -82,7 +90,7 @@
   <div class="card map-card">
     <h2 id="map-h"><span class="v-name"></span>: tap a place to go there</h2>
     <div class="map-body">
-      <div id="map-box"><canvas id="map-canvas" width="840" height="958"></canvas><svg id="map-lines" aria-hidden="true"></svg><div id="map-spots"></div></div>
+      <div id="map-box"><div id="map-sheet"><canvas id="map-canvas" width="840" height="958"></canvas><svg id="map-lines" aria-hidden="true"></svg><div id="map-spots"></div></div><div id="map-zoom"></div></div>
       <div class="map-side">
         <ol id="map-list" aria-label="Places"></ol>
         <h3 id="map-more-h">More to see</h3>

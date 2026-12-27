@@ -62,3 +62,10 @@ MIT License, Copyright 2010-2026 three.js authors. Bundled from node_modules/thr
 
 The street, shore and river shapes in src/content/map.js are traced from OpenStreetMap data.
 Map data © OpenStreetMap contributors, available under the Open Database License (ODbL), https://www.openstreetmap.org/copyright.
+
+## ambientCG textures
+
+The wall, roof and wood textures in `art/real.webp` are made from 14 material sets by ambientCG (https://ambientcg.com):
+PaintedPlaster017, Bricks103, CorrugatedSteel005, Concrete036, Planks021, Planks012, PaintedMetal004, Bricks084,
+RoofingTiles007, Asphalt004, Concrete016, Concrete029, Concrete005, CorrugatedSteel007B.
+License: CC0 1.0 (public domain), https://creativecommons.org/publicdomain/zero/1.0/
